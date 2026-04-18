@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MonShop | Boutique en ligne</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">✦</span>
+    <span>MonShop</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#produits">Produits</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-profil" onclick="openModal('modal-profil')">
+      <i class="fas fa-user-circle"></i> Profil
+    </button>
+    <button class="btn-panier" onclick="togglePanier()">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="badge-count" id="badge-count">0</span>
+    </button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-label">✦ Boutique Personnelle</p>
+    <h1 class="hero-title">Des produits<br><span>sélectionnés</span><br>pour vous</h1>
+    <p class="hero-sub">Commandez facilement via WhatsApp, payez via Orange Money ou MTN MoMo.</p>
+    <div class="hero-btns">
+      <a href="#produits" class="btn-primary">Voir les produits</a>
+      <a href="https://wa.me/237698310991" target="_blank" class="btn-whatsapp">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-deco">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+    <div class="deco-circle c3"></div>
+  </div>
+</section>
+
+<!-- PRODUITS -->
+<section class="produits-section" id="produits">
+  <div class="section-header">
+    <span class="section-label">Notre catalogue</span>
+    <h2>Nos Produits</h2>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filtrer('tous', this)">Tous</button>
+    <button class="filter-btn" onclick="filtrer('mode', this)">Mode</button>
+    <button class="filter-btn" onclick="filtrer('tech', this)">Tech</button>
+    <button class="filter-btn" onclick="filtrer('maison', this)">Maison</button>
+    <button class="filter-btn" onclick="filtrer('beaute', this)">Beauté</button>
+  </div>
+
+  <div class="produits-grid" id="produits-grid">
+    <!-- Injectés par JS -->
+  </div>
+</section>
+
+<!-- PAIEMENT INFO -->
+<section class="paiement-section">
+  <div class="paiement-inner">
+    <h2>Comment payer ?</h2>
+    <div class="paiement-cards">
+      <div class="pay-card">
+        <div class="pay-icon om">OM</div>
+        <h3>Orange Money</h3>
+        <p>Envoyez le montant au <strong>698310991</strong> via Orange Money et envoyez la capture par WhatsApp.</p>
+      </div>
+      <div class="pay-card">
+        <div class="pay-icon momo">Mo</div>
+        <h3>MTN MoMo</h3>
+        <p>Envoyez le montant au <strong>698310991</strong> via MoMo et envoyez la capture par WhatsApp.</p>
+      </div>
+      <div class="pay-card">
+        <div class="pay-icon wa"><i class="fab fa-whatsapp"></i></div>
+        <h3>Commande WhatsApp</h3>
+        <p>Ajoutez au panier, puis envoyez votre commande directement sur WhatsApp en un clic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <h2>Contactez-nous</h2>
+    <p>Disponible tous les jours via WhatsApp</p>
+    <a href="https://wa.me/237698310991" target="_blank" class="btn-wa-big">
+      <i class="fab fa-whatsapp"></i> Envoyer un message
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-icon">✦</span> MonShop
+    </div>
+    <p>© 2025 MonShop – Tous droits réservés</p>
+    <div class="footer-socials">
+      <a href="https://wa.me/237698310991" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- PANIER SIDEBAR -->
+<div class="panier-overlay" id="panier-overlay" onclick="togglePanier()"></div>
+<aside class="panier-sidebar" id="panier-sidebar">
+  <div class="panier-header">
+    <h3><i class="fas fa-shopping-bag"></i> Mon Panier</h3>
+    <button onclick="togglePanier()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="panier-items" id="panier-items">
+    <div class="panier-empty">
+      <i class="fas fa-box-open"></i>
+      <p>Votre panier est vide</p>
+    </div>
+  </div>
+  <div class="panier-footer" id="panier-footer" style="display:none;">
+    <div class="panier-total">
+      <span>Total :</span>
+      <strong id="panier-total">0 FCFA</strong>
+    </div>
+    <div class="panier-actions">
+      <select id="mode-paiement">
+        <option value="">-- Choisir paiement --</option>
+        <option value="Orange Money">Orange Money</option>
+        <option value="MTN MoMo">MTN MoMo</option>
+      </select>
+      <button class="btn-commander" onclick="commanderWhatsapp()">
+        <i class="fab fa-whatsapp"></i> Commander via WhatsApp
+      </button>
+      <button class="btn-vider" onclick="viderPanier()">Vider le panier</button>
+    </div>
+  </div>
+</aside>
+
+<!-- MODAL PROFIL -->
+<div class="modal-overlay" id="modal-profil" onclick="closeModal('modal-profil')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('modal-profil')"><i class="fas fa-times"></i></button>
+    <div class="profil-avatar">
+      <i class="fas fa-user"></i>
+    </div>
+    <h2 class="profil-name">Mon Profil</h2>
+    <div class="profil-infos">
+      <div class="profil-info-item">
+        <i class="fas fa-store"></i>
+        <div>
+          <span class="info-label">Ma Boutique</span>
+          <span class="info-val">Mbai-ndigssem Dieudonne –shop</span>
+        </div>
+      </div>
+      <div class="profil-info-item">
+        <i class="fab fa-whatsapp"></i>
+        <div>
+          <span class="info-label">WhatsApp</span>
+          <a href="https://wa.me/237698310991" class="info-val link" target="_blank">+237 698 310 991</a>
+        </div>
+      </div>
+      <div class="profil-info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <div>
+          <span class="info-label">Localisation</span>
+          <span class="info-val">Cameroun</span>
+        </div>
+      </div>
+      <div class="profil-info-item">
+        <i class="fas fa-clock"></i>
+        <div>
+          <span class="info-label">Disponibilité</span>
+          <span class="info-val">Lun – Sam : 8h00 – 20h00</span>
+        </div>
+      </div>
+      <div class="profil-info-item">
+        <i class="fas fa-mobile-alt"></i>
+        <div>
+          <span class="info-label">Paiement accepté</span>
+          <span class="info-val">Orange Money · MTN MoMo</span>
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/237698310991" target="_blank" class="btn-primary" style="width:100%;text-align:center;display:block;margin-top:1.5rem;">
+      <i class="fab fa-whatsapp"></i> Me contacter
+    </a>
+  </div>
+</div>
+
+<!-- MODAL PRODUIT DETAIL -->
+<div class="modal-overlay" id="modal-produit" onclick="closeModal('modal-produit')">
+  <div class="modal-box produit-modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('modal-produit')"><i class="fas fa-times"></i></button>
+    <div id="modal-produit-content"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
